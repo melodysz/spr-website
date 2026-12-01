@@ -467,7 +467,7 @@ textarea.input { height: 160px; padding: 16px 18px; resize: vertical; line-heigh
 .sent-note { color: var(--green); min-height: 1em; }
 
 /* ───────── Custom cursor ───────── */
-html.has-cursor, html.has-cursor * { cursor: none !important; }
+/* System cursor stays visible on top of the custom one (was: html.has-cursor * { cursor: none !important; }) */
 /* Settings come from CSS variables so the playground can change them live */
 /* Performance: the containers have no box of their own (display: contents), so each line, the square and the
    coordinates is its own small layer with its own blend mode. The browser then blends only those small areas,

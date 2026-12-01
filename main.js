@@ -970,21 +970,19 @@ $('#contact-form').addEventListener('submit', e => {
       poly.style.strokeDashoffset = jitterLen * (1 - l / len);
     }
     boil();
-    // draws in at its own pace once enough of the section is on screen (once per visit)
-    const DRAW_MS = 1800, ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    draw(reduceMotion ? 1 : 0);
-    if (!reduceMotion) {
-      const trigger = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        trigger.disconnect();
-        const t0 = performance.now();
-        requestAnimationFrame(function step(now) {
-          const t = Math.min(1, (now - t0) / DRAW_MS);
-          draw(ease(t));
-          if (t < 1) requestAnimationFrame(step);
-        });
-      }, { threshold: 0.65 }); // 65% of the section in view (it's ~108% of the screen, so at most ~92% can show)
-      trigger.observe(section);
+    // draws with the scroll, timed by where the LINE is on screen (not the section's top — the line sits about halfway
+    // down the tall section): starts when the line is 80% of the way down the screen, finishes when it reaches the
+    // middle (scrolling back up undraws it)
+    const START = 0.8, END = 0.5, lineBox = $('.mission-line', section);
+    function fromScroll() {
+      const r = lineBox.getBoundingClientRect(), y = r.top + r.height / 2, h = innerHeight;
+      draw((h * START - y) / (h * (START - END)));
+    }
+    if (reduceMotion) draw(1);
+    else {
+      fromScroll();
+      addEventListener('scroll', fromScroll, { passive: true });
+      addEventListener('resize', fromScroll);
     }
     label();
     if (reduceMotion) { $('.mission-boil', section).pauseAnimations(); return; }
