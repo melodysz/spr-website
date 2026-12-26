@@ -499,7 +499,7 @@ html:not(.has-cursor) .pg-toggle, html:not(.has-cursor) .pg { display: none; }
 .pg-x { color: var(--muted); } .pg-x:hover { color: var(--lime); }
 .pg-row { display: flex; flex-direction: column; gap: 10px; }
 .pg-test { display: grid; grid-template-columns: repeat(8, 1fr); height: 44px; border: 1px solid var(--line); }
-.pg-test .photo { background: url("assets/mission.png") center / cover; }
+.pg-test .photo { background: url("assets/mission.webp") center / cover; }
 .pg-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .pg-swatches button, .pg-custom { width: 30px; height: 30px; background: var(--sw); border: 1.5px solid var(--line); outline-offset: 2px; }
 .pg-swatches button.on, .pg-custom.on { outline: 2px solid var(--lime); }

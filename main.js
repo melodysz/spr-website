@@ -479,10 +479,10 @@ const scale = () => parseFloat(getComputedStyle(document.documentElement).getPro
 
   // Stickers (draggable)
   const decos = [
-    { src: 'sticker62.png', cx: 1341.47, cy: 270.66, w: 56.599, h: 54.102, rot: 31.99 },
-    { src: 'sticker60.png', cx: 1402.37, cy: 342.92, w: 44.411, h: 38.767, rot: -43.33 },
-    { src: 'sticker63.png', cx: 814.34, cy: 649.63, w: 50.492, h: 48.361, rot: 21.56, flipY: true },
-    { src: 'sticker63.png', cx: 558.5, cy: 394.9, w: 87.2, h: 87.2, rot: -91, tint: '#c6f221' }, // a click star she kept (lime)
+    { src: 'sticker62.webp', cx: 1341.47, cy: 270.66, w: 56.599, h: 54.102, rot: 31.99 },
+    { src: 'sticker60.webp', cx: 1402.37, cy: 342.92, w: 44.411, h: 38.767, rot: -43.33 },
+    { src: 'sticker63.webp', cx: 814.34, cy: 649.63, w: 50.492, h: 48.361, rot: 21.56, flipY: true },
+    { src: 'sticker63.webp', cx: 558.5, cy: 394.9, w: 87.2, h: 87.2, rot: -91, tint: '#c6f221' }, // a click star she kept (lime)
   ];
   let topZ = 10;
   decos.forEach(d => {
@@ -524,11 +524,11 @@ const scale = () => parseFloat(getComputedStyle(document.documentElement).getPro
 
   const impacts = {
     1: { title: 'Community-<br>Building', bg: '', imgs: [
-      '<img src="assets/impact1a.png" alt="" style="left:-16.89%; top:-52.3%; width:127.51%; height:170.26%">',
-      '<img class="cover" src="assets/impact1b.png" alt="">'] },
-    2: { title: 'Grassroots<br>Advocacy', bg: 'var(--lime)', imgs: ['<img class="cover" src="assets/impact2.png" alt="">'] },
-    3: { title: 'Science Policy<br>Education', bg: 'var(--lavender)', imgs: ['<img src="assets/impact3.png" alt="" style="left:.2%; top:-17.35%; width:100%; height:177.98%">'] },
-    4: { title: 'Research Skills<br>Development', bg: 'var(--teal)', imgs: ['<img src="assets/impact4.png" alt="" style="left:-.1%; top:-37.32%; width:100%; height:160.48%">'] },
+      '<img src="assets/impact1a.webp" alt="" style="left:-16.89%; top:-52.3%; width:127.51%; height:170.26%">',
+      '<img class="cover" src="assets/impact1b.webp" alt="">'] },
+    2: { title: 'Grassroots<br>Advocacy', bg: 'var(--lime)', imgs: ['<img class="cover" src="assets/impact2.webp" alt="">'] },
+    3: { title: 'Science Policy<br>Education', bg: 'var(--lavender)', imgs: ['<img src="assets/impact3.webp" alt="" style="left:.2%; top:-17.35%; width:100%; height:177.98%">'] },
+    4: { title: 'Research Skills<br>Development', bg: 'var(--teal)', imgs: ['<img src="assets/impact4.webp" alt="" style="left:-.1%; top:-37.32%; width:100%; height:160.48%">'] },
   };
   // Every window has a card: 1, 2, 3, 4 over and over. 14 windows don't divide by 4, so the order is worked out from
   // the spotlight outwards and redone on each click; the only cards that change are at the bottom of the wheel, out of
@@ -564,7 +564,7 @@ const scale = () => parseFloat(getComputedStyle(document.documentElement).getPro
 
   // Section background: one layer per photo (colour + photo + the cards' lavender→navy wash)
   const bgBox = $('#impacts-bg');
-  const BG_PHOTO = { 1: 'impact1b.png', 2: 'impact2.png', 3: 'impact3.png', 4: 'impact4.png' };
+  const BG_PHOTO = { 1: 'impact1b.webp', 2: 'impact2.webp', 3: 'impact3.webp', 4: 'impact4.webp' };
   let bgNow = null;
   function setBg(n, dir) {
     const layer = document.createElement('div');
@@ -1680,7 +1680,7 @@ const intro = (function () {
    fields, the draggable stickers, open panels and dev UI do their normal thing instead. Placed stars can be dragged
    around; they stay on the page you placed them on (until you change page). */
 (function clickStars() {
-  const STICKERS = ['sticker62.png', 'sticker63.png']; // not sticker60: its halftone dots are chunkier than the other two
+  const STICKERS = ['sticker62.webp', 'sticker63.webp']; // not sticker60: its halftone dots are chunkier than the other two
   const SKIP = 'a, button, input, select, textarea, label, summary, [role="button"], [contenteditable], .cw-deco, .star, .modal, .pg, .perf-panel, [data-dev-ui], #doubletake';
   const SITE_COLORS = [['#00d37f', 'Green'], ['#c6f221', 'Lime'], ['#c5b6f1', 'Lavender'], ['#014751', 'Teal'], ['#1a1a32', 'Navy'], ['#fdfbef', 'Cream']];
 
