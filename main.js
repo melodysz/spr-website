@@ -550,7 +550,7 @@ const scale = () => parseFloat(getComputedStyle(document.documentElement).getPro
     const imp = impacts[n];
     card.dataset.n = n;
     card.setAttribute('aria-label', imp.title.replace('<br>', ' ').replace('- ', '-'));
-    card.innerHTML = `<div class="bgs" style="background:${imp.bg || 'transparent'}">${imp.imgs.join('')}<div class="grad"></div></div>
+    card.innerHTML = `<div class="bgs" style="background:${imp.bg || 'transparent'}">${imp.imgs.join('').replaceAll('<img ', '<img loading="lazy" ')}<div class="grad"></div></div>
       <p class="mono semi">0${n}</p><p class="h3">${imp.title}</p>`;
     $$('img', card).forEach(img => img.draggable = false);
   }
@@ -570,7 +570,7 @@ const scale = () => parseFloat(getComputedStyle(document.documentElement).getPro
     const layer = document.createElement('div');
     layer.className = 'impacts-bg-layer';
     layer.style.background = impacts[n].bg || 'transparent';
-    layer.innerHTML = `<img src="assets/${BG_PHOTO[n]}" alt="" draggable="false"><div class="grad"></div>`;
+    layer.innerHTML = `<img src="assets/${BG_PHOTO[n]}" alt="" draggable="false" loading="lazy"><div class="grad"></div>`;
     [...bgBox.children].forEach(el => el !== bgNow && el.remove()); // a quick second click: drop any half-gone layer
     if (!dir || !bgNow || reduceMotion) { bgBox.replaceChildren(layer); bgNow = layer; return; }
     layer.style.translate = `${dir * 100}% 0`;
@@ -1325,7 +1325,9 @@ const intro = (function () {
   // resolves once the photo is decoded and its soft copy baked (the intro waits for this)
   const photoReady = (async function bakeSoftPhoto() {
     const src = $('img.intro-photo', el), ctx = softPhoto.getContext('2d');
-    if (!(src.complete && src.naturalWidth)) await new Promise(r => src.addEventListener('load', r, { once: true }));
+    // a photo that fails (dropped connection) also counts as ready, so the opening doesn't sit on the dark screen
+    if (!src.complete) await new Promise(r => { src.addEventListener('load', r, { once: true }); src.addEventListener('error', r, { once: true }); });
+    if (!src.naturalWidth) return;
     try { await src.decode(); } catch {}
     const canBlur = typeof ctx.filter === 'string';
     if (canBlur) ctx.filter = 'blur(6px)'; else softPhoto.classList.add('css-blur');
@@ -1445,10 +1447,10 @@ const intro = (function () {
   let playing = false, token = 0, cam = null, countMode = 'off';
   const LILAC_SWEEP = 1800; // ms for the dark → lilac gradient to rise
   const DARK_HOLD = 450;    // ms of plain dark screen before "think" starts unscrambling
-  const pageReady = Promise.all([
-    document.readyState === 'complete' ? null : new Promise(r => addEventListener('load', r, { once: true })),
-    document.fonts ? document.fonts.ready : null,
-  ]);
+  // The opening only needs the fonts (and the hero photo, photoReady). It used to wait for the whole page's 'load',
+  // i.e. every photo further down too, which kept phones on the dark screen until the 8s cap.
+  // (read when the opening starts, after layout() has asked for the fonts, so it covers them)
+  const pageReady = () => document.fonts ? document.fonts.ready : null;
 
   function fitCamera() {
     const T = SCHEDULE[SCHEDULE.length - 1] + LANDING, end = endY();
@@ -1524,7 +1526,7 @@ const intro = (function () {
     playing = true;
     el.classList.add('playing');
     // let the page finish loading (photo, fonts) so the opening isn't missed, then hold on the dark screen a moment
-    await Promise.race([Promise.all([pageReady, photoReady]), wait(8000)]); if (!alive()) return;
+    await Promise.race([Promise.all([pageReady(), photoReady]), wait(8000)]); if (!alive()) return;
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); // two drawn frames on the dark screen first
     layout();
     jumpTo(0); // re-anchor at the top right before the opening (in case anything scrolled the page while loading)
