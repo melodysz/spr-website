@@ -12,7 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=DM+Mono:wght@400;500&family=Faculty+Glyphic&family=Hanken+Grotesk:wght@400&family=Inter:wght@400&family=Unbounded:wght@700&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=112">
+  <link rel="stylesheet" href="style.css?v=113">
+  <!-- Dev buttons and tuning panels show only on Melody's computer (localhost / 127.0.0.1 / a file opened directly).
+       Anywhere else (the live site) this marks the page so style.css hides everything tagged data-dev-ui. -->
+  <script>if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.protocol !== 'file:') document.documentElement.classList.add('live-site');</script>
 </head>
 <body>
 

@@ -611,3 +611,4 @@ html.perf-off-lineBlur .intro-constellation { -webkit-mask-image: none !importan
 html.perf-off-navFrost .nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.perf-off-crossword .home-intro .stage-wrap { visibility: hidden !important; }
 html.hide-dev [data-dev-ui] { display: none !important; } /* Shift + H (main.js) */
+html.live-site [data-dev-ui] { display: none !important; } /* live site: dev UI never shows (set in index.html <head>) */
